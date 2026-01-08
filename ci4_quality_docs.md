@@ -3,11 +3,21 @@
 ## 🚀 Setup (One Time)
 
 ```bash
-chmod +x setup_quality_tools.sh
-./setup_quality_tools.sh
+chmod +x ci4_quality_setup.sh
+./ci4_quality_setup.sh <project-name>
 ```
 
+**Note:** This script creates a new CodeIgniter 4 project. Replace `<project-name>` with your desired project name.
+
 **When asked about PHPUnit:** Press `1` or just Enter (keeps PHPUnit 10, no breaking changes)
+
+**What the setup script does:**
+- **Creates a new CodeIgniter 4 project** using `composer create-project` (does not modify existing projects)
+- Installs quality tools: PHP-CS-Fixer, PHPStan, Rector, Psalm
+- Configures all tools with CI4-specific settings
+- Generates baselines to ignore existing issues
+- Initializes git repository with initial commits
+- Creates Makefile for easy commands
 
 ## 📋 Daily Commands
 
@@ -51,8 +61,9 @@ make rector-fix    # Apply changes
 - `.php-cs-fixer.php` - Code style rules
 - `rector.php` - Refactoring rules
 - `psalm.xml` - Psalm configuration
+- `psalm-baseline.xml` - Baseline for Psalm (generated automatically)
 - `Makefile` - Simple commands
-- `*-baseline.*` - Ignores existing issues
+- `*-baseline.*` - Ignores existing issues (generated during setup)
 
 ## 🔧 Customization
 
@@ -97,8 +108,9 @@ Already set to 2G in Makefile. Increase if needed (see above).
 
 ### First Time
 ```bash
-./setup_quality_tools.sh    # Setup everything
-make fix                     # Fix all style issues
+./ci4_quality_setup.sh <project-name>    # Setup everything (creates project + configures tools)
+cd <project-name>                        # Enter the new project directory
+make fix                                 # Fix all style issues
 git commit -m "style: Apply PSR-12"
 ```
 
@@ -118,11 +130,23 @@ make analyze       # Verify
 
 ## 🎓 Tool Versions
 
-- PHP-CS-Fixer: ^3.64
+- PHP-CS-Fixer: ^3.92
 - PHPStan: ^2.1 (level max)
 - Rector: ^2.3
-- Psalm: ^5.26
-- PHP: 8.3+
+- Psalm: ^6.14
+- PHPUnit: ^10.5.16
+- PHP: 8.3+ (required for setup script)
+- CodeIgniter: 4.x (latest)
+
+### Additional Packages Installed
+
+- `codeigniter/phpstan-codeigniter`: ^1.5
+- `fakerphp/faker`: ^1.9
+- `mikey179/vfsstream`: ^1.6
+- `phpstan/extension-installer`: ^1.4
+- `phpstan/phpstan-deprecation-rules`: ^2.0
+- `phpstan/phpstan-strict-rules`: ^2.0
+- `psalm/plugin-phpunit`: ^0.19.5
 
 ## 💡 Pro Tips
 
